@@ -325,6 +325,7 @@ EntityEvents.hurt(function (event) { ... });
 | `PlayerEvents.tick(fn)` | 每 tick（注册后才跑） | `player` |
 | `PlayerEvents.joined/death/respawn(fn)` | 加入/死亡/重生 | `player` |
 | `PlayerEvents.chat(fn)` | 玩家聊天 | `player` `message` |
+| `PlayerEvents.lethalDamage(fn)` | 玩家将受到致命伤害（Java 侧预过滤：仅玩家、伤害 ≥ 当前血量） | `entity` `damage` `health` `cancel()` |
 | `ServerEvents.loaded(fn)` | 脚本加载完成 | — |
 
 字段说明：
