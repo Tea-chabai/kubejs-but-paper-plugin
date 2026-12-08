@@ -44,10 +44,17 @@ public final class CraftEnginePackWriter {
     }
 
     public WriteResult write(ContentRegistry registry) throws IOException {
+        WriteResult[] generated = new WriteResult[1];
+        boolean changed = GeneratedPack.publish(this.packDir.toPath(), this.logger, stage ->
+                generated[0] = new CraftEnginePackWriter(this.logger, this.contentDir, stage.toFile(),
+                        this.defaultNamespace, this.packName).generate(registry));
+        WriteResult result = generated[0];
+        return new WriteResult(result.items(), result.recipes(), result.generatedTextures(), result.rawAssets(), changed);
+    }
+
+    private WriteResult generate(ContentRegistry registry) throws IOException {
         File itemsDir = new File(this.packDir, "configuration/items");
         File recipesDir = new File(this.packDir, "configuration/recipes");
-        deleteYaml(itemsDir);
-        deleteYaml(recipesDir);
         ensureDir(itemsDir);
         ensureDir(recipesDir);
         writePackMeta();
@@ -74,7 +81,7 @@ public final class CraftEnginePackWriter {
             writeYaml(new File(recipesDir, "kubecraft.yml"), Map.of("recipes", recipes));
         }
 
-        return new WriteResult(items.size(), recipes.size(), generatedTextures, rawAssets);
+        return new WriteResult(items.size(), recipes.size(), generatedTextures, rawAssets, false);
     }
 
     /**
@@ -85,7 +92,6 @@ public final class CraftEnginePackWriter {
     private int syncResourcePack() throws IOException {
         File source = new File(this.contentDir, "resourcepack");
         File target = new File(this.packDir, "resourcepack");
-        deleteRecursively(target);
         if (!source.isDirectory()) {
             return 0;
         }
@@ -93,6 +99,9 @@ public final class CraftEnginePackWriter {
         Files.walkFileTree(source.toPath(), new SimpleFileVisitor<>() {
             @Override
             public FileVisitResult visitFile(java.nio.file.Path file, java.nio.file.attribute.BasicFileAttributes attrs) throws IOException {
+                if (!attrs.isRegularFile()) {
+                    throw new IOException("Resource pack assets must be regular files: " + file);
+                }
                 java.nio.file.Path relative = source.toPath().relativize(file);
                 File destination = new File(target, relative.toString());
                 ensureDir(destination.getParentFile());
@@ -103,20 +112,6 @@ public final class CraftEnginePackWriter {
         });
         this.logger.info("Synced " + copied[0] + " raw resource pack files from content/resourcepack");
         return copied[0];
-    }
-
-    private static void deleteRecursively(File dir) {
-        if (dir == null || !dir.exists()) {
-            return;
-        }
-        File[] children = dir.listFiles();
-        if (children != null) {
-            for (File child : children) {
-                deleteRecursively(child);
-            }
-        }
-        //noinspection ResultOfMethodCallIgnored
-        dir.delete();
     }
 
     private Map<String, Object> toCraftEngineItem(CustomItem item, List<String> generatedTextures) throws IOException {
@@ -248,6 +243,11 @@ public final class CraftEnginePackWriter {
             }
         }
         // Bare names live under textures/item/, full keys are used verbatim under textures/.
+        if (!namespace.matches("[a-z0-9_-][a-z0-9_.-]*")
+                || !path.matches("[a-z0-9_./-]+")
+                || java.util.Arrays.stream(path.split("/", -1)).anyMatch(p -> p.isEmpty() || p.equals(".") || p.equals(".."))) {
+            throw new IOException("Invalid texture key for " + item.id());
+        }
         String relative = explicitNamespace ? path : "item/" + path;
         String keyPath = explicitNamespace ? path : "item/" + path;
         File target = new File(this.packDir, "resourcepack/assets/" + namespace + "/textures/" + relative + ".png");
@@ -336,20 +336,6 @@ public final class CraftEnginePackWriter {
         this.logger.fine("wrote " + file.getAbsolutePath());
     }
 
-    private void deleteYaml(File dir) {
-        File[] files = dir.listFiles();
-        if (files == null) {
-            return;
-        }
-        for (File file : files) {
-            if (file.isFile() && file.getName().toLowerCase().endsWith(".yml")) {
-                if (!file.delete()) {
-                    this.logger.warning("could not delete stale config " + file.getAbsolutePath());
-                }
-            }
-        }
-    }
-
     private static void ensureDir(File dir) throws IOException {
         if (dir != null && !dir.isDirectory() && !dir.mkdirs()) {
             throw new IOException("cannot create directory " + dir);
@@ -362,12 +348,18 @@ public final class CraftEnginePackWriter {
         private final int recipes;
         private final List<String> generatedTextures;
         private final int rawAssets;
+        private final boolean changed;
 
-        WriteResult(int items, int recipes, List<String> generatedTextures, int rawAssets) {
+        WriteResult(int items, int recipes, List<String> generatedTextures, int rawAssets, boolean changed) {
             this.items = items;
             this.recipes = recipes;
             this.generatedTextures = List.copyOf(generatedTextures);
             this.rawAssets = rawAssets;
+            this.changed = changed;
+        }
+
+        public boolean changed() {
+            return this.changed;
         }
 
         public int items() {

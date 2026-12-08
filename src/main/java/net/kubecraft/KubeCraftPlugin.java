@@ -44,6 +44,7 @@ public final class KubeCraftPlugin extends JavaPlugin {
 
     private String defaultNamespace = "kubecraft";
     private String packId = "kubecraft";
+    private boolean packChanged;
     private ContentRegistry registry = new ContentRegistry();
     private ItemFactory itemFactory;
     private CraftEngineBridge craftEngine;
@@ -76,7 +77,7 @@ public final class KubeCraftPlugin extends JavaPlugin {
         KubeCraftAPI.init(this);
         registerCommand();
 
-        reloadContent("startup", false);
+        boolean loaded = reloadContent("startup", false);
 
         if (getConfig().getBoolean("advancements.install", true)) {
             new net.kubecraft.advancement.AdvancementPackInstaller(this).install();
@@ -103,11 +104,9 @@ public final class KubeCraftPlugin extends JavaPlugin {
             }
         }, 1L, 1L);
 
-        if (this.craftEngine != null && getConfig().getBoolean("craftengine.auto-reload", true)) {
+        if (loaded && this.craftEngine != null && getConfig().getBoolean("craftengine.auto-reload", true)) {
             long delay = getConfig().getLong("craftengine.reload-delay-ticks", 40L);
-            // Always ask for one reload: CraftEngine only rebuilds the resource pack and the
-            // Geyser data on a reload workflow, not during its own startup pack load.
-            this.craftEngine.requestReloadLater("startup", delay);
+            scheduleStartupReload(delay);
         }
         getLogger().info("KubeJS enabled: " + this.registry.itemCount() + " items, "
                 + this.registry.recipeCount() + " recipes, platform=" + this.itemFactory.platformName());
@@ -206,7 +205,7 @@ public final class KubeCraftPlugin extends JavaPlugin {
             if (!isEnabled()) {
                 return;
             }
-            if (this.registry.itemCount() > 0 && allItemsRegistered()) {
+            if (!this.packChanged && allItemsRegistered()) {
                 this.platformItemsReady = true;
                 getLogger().info("CraftEngine already serves all KubeCraft items; skipping the startup reload");
                 return;
@@ -237,26 +236,33 @@ public final class KubeCraftPlugin extends JavaPlugin {
             ContentLoader loader = new ContentLoader(getLogger(), getContentDirectory(), this.defaultNamespace);
             ContentLoader.LoadReport report = loader.load();
             int previousItemCount = this.registry.itemCount();
-            this.registry = report.registry();
             this.lastErrors.clear();
             this.lastErrors.addAll(report.errors());
             for (String error : report.errors()) {
                 getLogger().warning("[content] " + error);
             }
+            if (!this.lastErrors.isEmpty()) {
+                return false;
+            }
+            CraftEnginePackWriter.WriteResult published = null;
+            if (this.craftEngine != null) {
+                try {
+                    published = this.craftEngine.generate(report.registry());
+                } catch (IOException e) {
+                    getLogger().log(Level.SEVERE, "Could not publish CraftEngine pack; keeping active content", e);
+                    this.lastErrors.add("pack: " + e.getMessage());
+                    return false;
+                }
+            }
+            this.registry = report.registry();
             this.platformItemsReady = false;
             this.dropTables.reload(getContentDirectory());
             applyRecipeRemovals();
 
             if (this.craftEngine != null) {
-                try {
-                    CraftEnginePackWriter.WriteResult result = this.craftEngine.generate(this.registry);
-                    getLogger().info("Generated CraftEngine pack '" + this.packId + "': " + result.items()
-                            + " items, " + result.recipes() + " recipes, "
-                            + result.generatedTextures().size() + " placeholder textures");
-                } catch (IOException e) {
-                    getLogger().log(Level.SEVERE, "Could not write CraftEngine pack", e);
-                    this.lastErrors.add("pack: " + e.getMessage());
-                }
+                this.packChanged = published.changed();
+                getLogger().info((this.packChanged ? "Published" : "Unchanged") + " CraftEngine pack '" + this.packId
+                        + "': " + published.items() + " items, " + published.recipes() + " recipes");
                 if (requestPlatformReload) {
                     this.craftEngine.requestReload(reason);
                     if (this.registry.itemCount() > previousItemCount

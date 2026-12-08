@@ -34,6 +34,13 @@ tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
 }
 
+val haloContentZip by tasks.registering(Zip::class) {
+    archiveBaseName.set("kubejs-halo-content")
+    from("examples/halo-content")
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
+}
+
 tasks {
     shadowJar {
         archiveBaseName.set("kubejs")
@@ -42,7 +49,7 @@ tasks {
         relocate("org.mozilla.javascript", "net.kubecraft.libs.rhino")
     }
     assemble {
-        dependsOn(shadowJar)
+        dependsOn(shadowJar, haloContentZip)
     }
     processResources {
         // Keep plugin.yml in sync with the build version.
@@ -50,4 +57,18 @@ tasks {
             expand("version" to version)
         }
     }
+}
+
+tasks.test {
+    failOnNoDiscoveredTests = false
+}
+
+val generatedPackTest by tasks.registering(JavaExec::class) {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("net.kubecraft.craftengine.GeneratedPackTest")
+}
+
+tasks.check {
+    dependsOn(generatedPackTest)
 }

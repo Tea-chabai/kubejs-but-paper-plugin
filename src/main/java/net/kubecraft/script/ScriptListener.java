@@ -30,13 +30,30 @@ public final class ScriptListener implements Listener {
         this.host = host;
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onEntityDamage(EntityDamageEvent event) {
-        if (!this.host.hasHandlers("entity.hurt")) {
+        if (event.isCancelled() || !this.host.hasHandlers("entity.hurt")) {
             return;
         }
         HurtScriptEvent payload = new HurtScriptEvent(event.getEntity(), event.getFinalDamage());
         this.host.dispatch("entity.hurt", null, payload);
+        if (payload.isCancelled()) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onLethalPlayerDamage(EntityDamageEvent event) {
+        if (event.isCancelled() || !(event.getEntity() instanceof Player player)
+                || !this.host.hasHandlers("player.lethalDamage")) {
+            return;
+        }
+        double damage = event.getFinalDamage();
+        if (player.isDead() || !Double.isFinite(damage) || damage <= 0 || damage < player.getHealth()) {
+            return;
+        }
+        HurtScriptEvent payload = new HurtScriptEvent(player, damage);
+        this.host.dispatch("player.lethalDamage", null, payload);
         if (payload.isCancelled()) {
             event.setCancelled(true);
         }

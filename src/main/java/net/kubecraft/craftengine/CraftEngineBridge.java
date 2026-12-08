@@ -22,6 +22,9 @@ public final class CraftEngineBridge {
 
     public CraftEngineBridge(KubeCraftPlugin plugin, String packId, String defaultNamespace) {
         this.plugin = plugin;
+        if (!packId.matches("[a-z0-9_-][a-z0-9_.-]*") || packId.endsWith(".")) {
+            throw new IllegalArgumentException("craftengine.pack-name must be a plain directory name");
+        }
         this.packId = packId;
         this.resourcesDir = new File(new File(plugin.getServer().getPluginsFolder(), "CraftEngine"), "resources");
         this.writer = new CraftEnginePackWriter(

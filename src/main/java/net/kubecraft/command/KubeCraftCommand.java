@@ -46,7 +46,7 @@ public final class KubeCraftCommand implements CommandExecutor, TabCompleter {
             case "reload" -> {
                 sender.sendMessage(Component.text("正在重载内容...", NamedTextColor.GRAY));
                 boolean ok = this.plugin.reloadContent("command", true);
-                this.plugin.reloadScripts();
+                if (ok) this.plugin.reloadScripts();
                 int items = this.plugin.registry().itemCount();
                 int recipes = this.plugin.registry().recipeCount();
                 sender.sendMessage(Component.text()

@@ -10,7 +10,6 @@ import org.mozilla.javascript.Undefined;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -49,6 +48,7 @@ public final class ScriptHost {
             };
             var PlayerEvents = {
               tick: function (fn) { __register('player.tick', null, fn); },
+              lethalDamage: function (fn) { __register('player.lethalDamage', null, fn); },
               joined: function (fn) { __register('player.joined', null, fn); },
               death: function (fn) { __register('player.death', null, fn); },
               respawn: function (fn) { __register('player.respawn', null, fn); },
@@ -125,8 +125,9 @@ public final class ScriptHost {
             cx.evaluateString(newScope, PRELUDE, "kubecraft-prelude.js", 1, null);
 
             for (File file : ordered) {
-                try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
-                    cx.evaluateReader(newScope, reader, file.getName(), 1, null);
+                try {
+                    String script = Files.readString(file.toPath(), StandardCharsets.UTF_8);
+                    cx.evaluateString(newScope, script, file.getName(), 1, null);
                     this.loadedScripts++;
                 } catch (IOException | RuntimeException e) {
                     this.plugin.getLogger().log(Level.WARNING, "Script error in " + file.getName(), e);

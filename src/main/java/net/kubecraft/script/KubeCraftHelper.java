@@ -54,6 +54,10 @@ public final class KubeCraftHelper {
     }
 
     /** True when the item is a member of the named KubeCraft tag (e.g. {@code kubecraft:halos}). */
+    public boolean hasTagDefinition(String tag) {
+        return this.plugin.registry().tags().containsKey(tag);
+    }
+
     public boolean hasTag(ItemStack stack, String tag) {
         String id = this.itemId(stack);
         return id != null && this.plugin.registry().hasTag(id, tag);
@@ -62,15 +66,15 @@ public final class KubeCraftHelper {
     public FoundItem findItem(Player player, String id) {
         ItemStack helmet = player.getInventory().getHelmet();
         if (id.equals(this.itemId(helmet))) {
-            return new FoundItem("head", helmet);
+            return new FoundItem(player, "head", helmet);
         }
         ItemStack main = player.getInventory().getItemInMainHand();
         if (id.equals(this.itemId(main))) {
-            return new FoundItem("main", main);
+            return new FoundItem(player, "main", main);
         }
         ItemStack off = player.getInventory().getItemInOffHand();
         if (id.equals(this.itemId(off))) {
-            return new FoundItem("off", off);
+            return new FoundItem(player, "off", off);
         }
         return null;
     }
@@ -79,35 +83,43 @@ public final class KubeCraftHelper {
     public FoundItem findTaggedItem(Player player, String tag) {
         ItemStack helmet = player.getInventory().getHelmet();
         if (this.hasTag(helmet, tag)) {
-            return new FoundItem("head", helmet);
+            return new FoundItem(player, "head", helmet);
         }
         ItemStack main = player.getInventory().getItemInMainHand();
         if (this.hasTag(main, tag)) {
-            return new FoundItem("main", main);
+            return new FoundItem(player, "main", main);
         }
         ItemStack off = player.getInventory().getItemInOffHand();
         if (this.hasTag(off, tag)) {
-            return new FoundItem("off", off);
+            return new FoundItem(player, "off", off);
         }
         return null;
     }
 
     /** Consumes {@code amount} from the slot the item was found in. */
     public boolean consume(Player player, FoundItem found, int amount) {
-        if (found == null || found.stack == null || found.stack.getType().isAir()) {
+        if (found == null || amount <= 0 || !org.bukkit.Bukkit.isOwnedByCurrentRegion(player)
+                || !player.getUniqueId().equals(found.owner)) {
             return false;
         }
-        int left = found.stack.getAmount() - Math.max(1, amount);
-        if (left <= 0) {
-            switch (found.slot) {
-                case "head" -> player.getInventory().setHelmet(null);
-                case "off" -> player.getInventory().setItemInOffHand(null);
-                default -> player.getInventory().setItemInMainHand(null);
-            }
-        } else {
-            found.stack.setAmount(left);
+        var inventory = player.getInventory();
+        ItemStack current = switch (found.slot) {
+            case "head" -> inventory.getHelmet();
+            case "off" -> inventory.getItemInOffHand();
+            case "main" -> inventory.getHeldItemSlot() == found.held ? inventory.getItemInMainHand() : null;
+            default -> null;
+        };
+        if (current == null || !current.equals(found.expected) || current.getAmount() < amount) {
+            return false;
         }
-        player.updateInventory();
+        ItemStack remainder = current.getAmount() == amount ? null : current.clone();
+        if (remainder != null) remainder.setAmount(current.getAmount() - amount);
+        switch (found.slot) {
+            case "head" -> inventory.setHelmet(remainder);
+            case "off" -> inventory.setItemInOffHand(remainder);
+            case "main" -> inventory.setItemInMainHand(remainder);
+            default -> { return false; }
+        }
         return true;
     }
 
@@ -143,9 +155,16 @@ public final class KubeCraftHelper {
         public final String slot;
         public final ItemStack stack;
 
-        FoundItem(String slot, ItemStack stack) {
+        private final java.util.UUID owner;
+        private final int held;
+        private final ItemStack expected;
+
+        FoundItem(Player player, String slot, ItemStack stack) {
+            this.owner = player.getUniqueId();
+            this.held = player.getInventory().getHeldItemSlot();
+            this.expected = stack.clone();
             this.slot = slot;
-            this.stack = stack;
+            this.stack = stack.clone();
         }
     }
 }
