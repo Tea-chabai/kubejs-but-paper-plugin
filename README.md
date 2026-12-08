@@ -233,4 +233,4 @@ gradlew.bat build      # Windows
 
 ## 许可证
 
-尚未选择许可证，推送前请补充 `LICENSE`。
+[MIT](LICENSE) © 2026 Tea-chabai
