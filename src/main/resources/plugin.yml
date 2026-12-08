@@ -1,0 +1,19 @@
+name: KubeJS
+version: ${version}
+main: net.kubecraft.KubeCraftPlugin
+api-version: "26.3"
+author: DSH
+description: KubeJS-style content and scripting layer for Paper, bridged through CraftEngine for Bedrock clients.
+softdepend: [CraftEngine, PlaceholderAPI]
+commands:
+  kubejs:
+    description: KubeJS admin command
+    usage: /kubejs help
+    aliases: [kjs, kubecraft, kc]
+permissions:
+  kubejs.admin:
+    description: Allows using KubeJS admin commands
+    default: op
+  kubecraft.admin:
+    description: Legacy alias permission kept for older permission setups
+    default: op

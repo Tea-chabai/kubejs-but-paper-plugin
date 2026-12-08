@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:paper"],
+            "components": {
+              "minecraft:item_model": "archive_halo:unbreak_upgrade_smithing_template"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "title": {
+      "text": "不毁！",
+      "color": "aqua",
+      "bold": true
+    },
+    "description": {
+      "text": "从此再没有什么能毁掉它",
+      "color": "white"
+    },
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "archive_halo:unbreak_upgrade_smithing_template"
+      }
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "kubecraft:halo_template"
+}

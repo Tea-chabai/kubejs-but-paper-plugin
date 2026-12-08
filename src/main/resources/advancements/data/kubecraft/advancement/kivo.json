@@ -1,0 +1,36 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:nether_star"]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 10
+  },
+  "display": {
+    "title": {
+      "text": "一切奇迹的起点",
+      "color": "aqua",
+      "bold": false
+    },
+    "description": {
+      "text": "这颗来自古老邪恶怪物的核心似乎有着神秘的力量",
+      "color": "white"
+    },
+    "background": "minecraft:gui/advancements/backgrounds/stone",
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  }
+}

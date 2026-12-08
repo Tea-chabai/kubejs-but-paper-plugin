@@ -1,0 +1,34 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": ["minecraft:enchanted_golden_apple"]
+        }
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "display": {
+    "title": {
+      "text": "君临天下",
+      "color": "dark_purple",
+      "bold": false
+    },
+    "description": {
+      "text": "吃下一颗附魔金苹果,然后思考猫生",
+      "color": "dark_purple"
+    },
+    "icon": {
+      "id": "minecraft:enchanted_golden_apple"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "minecraft:husbandry/root"
+}

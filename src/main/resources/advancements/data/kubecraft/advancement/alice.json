@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:netherite_helmet"],
+            "components": {
+              "minecraft:item_model": "archive_halo:alice"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "display": {
+    "title": {
+      "text": "邦邦卡邦！！！！",
+      "color": "aqua",
+      "bold": true
+    },
+    "description": {
+      "text": "这是...爱丽丝？",
+      "color": "white"
+    },
+    "icon": {
+      "id": "minecraft:netherite_helmet",
+      "components": {
+        "minecraft:item_model": "archive_halo:alice"
+      }
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "kubecraft:mystery_god"
+}

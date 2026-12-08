@@ -1,0 +1,9 @@
+﻿{
+  "pack": {
+    "description": "KubeCraft migrated advancements (26.2xiaoqiaosi)",
+    "pack_format": 121,
+    "supported_formats": [48, 121],
+    "min_format": 48,
+    "max_format": [121, 1]
+  }
+}

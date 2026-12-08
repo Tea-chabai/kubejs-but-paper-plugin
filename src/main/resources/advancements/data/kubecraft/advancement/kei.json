@@ -1,0 +1,42 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:netherite_helmet"],
+            "components": {
+              "minecraft:item_model": "archive_halo:kei"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  },
+  "display": {
+    "title": {
+      "text": "都是为了王女大人",
+      "color": "red",
+      "bold": true
+    },
+    "description": {
+      "text": "这是...凯伊？",
+      "color": "white"
+    },
+    "icon": {
+      "id": "minecraft:netherite_helmet",
+      "components": {
+        "minecraft:item_model": "archive_halo:kei"
+      }
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "kubecraft:mystery_god"
+}

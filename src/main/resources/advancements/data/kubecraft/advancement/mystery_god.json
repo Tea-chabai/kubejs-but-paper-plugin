@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:paper"],
+            "components": {
+              "minecraft:item_model": "archive_halo:mystery_fragment"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "title": {
+      "text": "！？神秘神？！",
+      "color": "light_purple",
+      "bold": true
+    },
+    "description": {
+      "text": "它似乎不该被拼凑出来……",
+      "color": "white"
+    },
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "archive_halo:mystery_fragment"
+      }
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "kubecraft:kivo"
+}

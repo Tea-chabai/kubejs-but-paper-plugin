@@ -1,0 +1,41 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": ["minecraft:player_head"],
+          "components": {
+            "minecraft:profile": {
+              "name": "QiLin_Z"
+            }
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "title": {
+      "text": "轰隆隆！",
+      "color": "light_purple",
+      "bold": true
+    },
+    "description": {
+      "text": "不许吃我！！",
+      "color": "white"
+    },
+    "icon": {
+      "id": "minecraft:player_head",
+      "components": {
+        "profile": {
+          "name": "QiLin_Z"
+        }
+      }
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "parent": "kubecraft:kivo"
+}

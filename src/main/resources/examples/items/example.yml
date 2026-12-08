@@ -1,0 +1,35 @@
+# KubeCraft 物品定义示例
+#
+# 每个条目就是一件自定义物品。id 可以省略命名空间（自动补全为 kubecraft:<id>）。
+# 可用字段：
+#   material           基础原版物品（必填，默认 paper）
+#   name               MiniMessage 显示名
+#   lore               MiniMessage 描述行
+#   texture            纹理名（默认 <id>），对应 content/textures/<texture>.png；
+#                      没有提供 png 时会自动生成占位贴图
+#   item_model         自定义 item model（可选，一般不用）
+#   custom_model_data  自定义模型数据（可选）
+#   max_stack_size     最大堆叠（1-99）
+#   unbreakable/glint  布尔值
+#   enchantments       附魔表，如 minecraft:sharpness: 3
+#   tags               CraftEngine 物品标签
+#   fuel_time          作为燃料的燃烧时间（tick）
+#   components         原样透传给 CraftEngine 的数据组件
+#   craftengine        原样透传给 CraftEngine 的其它物品字段
+
+items:
+  ruby:
+    material: paper
+    name: "<!i><white>Ruby"
+    lore:
+      - "<gray>一颗闪亮的宝石。"
+      - "<dark_gray>KubeCraft"
+    texture: ruby
+    max_stack_size: 64
+    tags:
+      - kubecraft:gems
+
+  ruby_block:
+    material: paper
+    name: "<!i><white>Ruby Block"
+    texture: ruby_block

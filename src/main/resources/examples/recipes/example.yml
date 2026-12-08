@@ -1,0 +1,31 @@
+# KubeCraft 配方定义示例
+#
+# 支持类型：
+#   shaped / shapeless / smelting / blasting / smoking / campfire_cooking
+#   stonecutting / smithing_transform
+#
+# 材料里可以直接写原版物品（paper / minecraft:paper）或自定义物品 id，
+# 也支持标签（#minecraft:planks）。
+
+recipes:
+  ruby_block:
+    type: shaped
+    pattern:
+      - "RRR"
+      - "RRR"
+      - "RRR"
+    ingredients:
+      R: kubecraft:ruby
+    result:
+      id: kubecraft:ruby_block
+      count: 1
+    category: building
+    group: ruby
+
+  ruby_from_block:
+    type: shapeless
+    ingredients:
+      - kubecraft:ruby_block
+    result:
+      id: kubecraft:ruby
+      count: 9

@@ -1,0 +1,39 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:paper"],
+            "components": {
+              "minecraft:item_model": "archive_halo:halo_upgrade_smithing_template"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "title": {
+      "text": "无序之中的秩序",
+      "color": "yellow",
+      "bold": true
+    },
+    "description": {
+      "text": "使用海洋的力量达成了熵的逆转？",
+      "color": "white"
+    },
+    "icon": {
+      "id": "minecraft:paper",
+      "components": {
+        "minecraft:item_model": "archive_halo:halo_upgrade_smithing_template"
+      }
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "parent": "kubecraft:kivo"
+}

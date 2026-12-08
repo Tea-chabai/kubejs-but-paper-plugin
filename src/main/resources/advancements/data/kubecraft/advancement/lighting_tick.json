@@ -1,0 +1,21 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": ["minecraft:player_head"],
+          "components": {
+            "minecraft:profile": {
+              "name": "QiLin_Z"
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "kubecraft:lighting"
+  },
+  "parent": "kubecraft:kivo"
+}

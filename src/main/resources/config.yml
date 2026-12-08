@@ -1,0 +1,22 @@
+# KubeCraft 配置
+
+# 未写命名空间的 id 会补全成 <namespace>:<id>
+namespace: kubecraft
+
+content:
+  # 首次启动时复制 examples/ 下的示例文件到 content/ 目录
+  generate-examples: true
+
+advancements:
+  # 把内置成就数据包写入主世界的 datapacks/kubecraft_advancements（首次写入后需重启生效）
+  install: true
+
+craftengine:
+  # 安装并启用 CraftEngine 时，物品/配方通过 CraftEngine 内容包注册（基岩版可见）
+  enabled: true
+  # 生成的资源包目录名：plugins/CraftEngine/resources/<pack-name>/
+  pack-name: kubecraft
+  # 启动后自动让 CraftEngine 重载一次（首次启动必须，否则物品不会出现）
+  auto-reload: true
+  # 启动后等待多少 tick 再重载（给 CraftEngine 自己的初始化留时间）
+  reload-delay-ticks: 40
