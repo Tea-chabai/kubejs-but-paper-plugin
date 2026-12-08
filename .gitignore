@@ -26,3 +26,4 @@ logs/
 
 # Local dev utilities (contain RCON credentials / absolute paths)
 tools/
+.gradle-local/

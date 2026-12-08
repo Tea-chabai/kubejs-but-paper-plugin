@@ -16,7 +16,7 @@ craftengine:
   enabled: true
   # 生成的资源包目录名：plugins/CraftEngine/resources/<pack-name>/
   pack-name: kubecraft
-  # 启动后自动让 CraftEngine 重载一次（首次启动必须，否则物品不会出现）
+  # 启动发现包已变更或物品未注册时，请 CraftEngine 重载一次
   auto-reload: true
   # 启动后等待多少 tick 再重载（给 CraftEngine 自己的初始化留时间）
   reload-delay-ticks: 40

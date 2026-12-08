@@ -238,3 +238,18 @@ gradlew.bat build      # Windows
 ## 许可证
 
 [MIT](LICENSE) © 2026 Tea-chabai
+
+### 光环迁移
+
+插件 JAR 不含正式光环的物品、配方、标签和贴图。另装构建产物
+kubejs-halo-content-*.zip（或本仓库的 examples/halo-content/），将其
+content/ 和 scripts/ 合并到 plugins/KubeJS/，不要覆盖服内自定义配置。
+旧数据包或插件的物品 ID 若与新包不同，不会自动转换；切换前用真实旧物品验证并备份旧包。
+新版光环脚本使用 PlayerEvents.lethalDamage；未修改的旧内置脚本在加载时自动使用新版，
+自定义改过的脚本需手动迁移。
+
+CraftEngine/resources/<pack-name> 专供插件生成，手写配置应放在独立包中或写入
+plugins/KubeJS/content/。发现不属于本插件或已手改的输出目录时会拒绝覆盖。
+旧目录若拒绝迁移，停服后先把旧目录备份到 CraftEngine 的 resources/ 之外，
+把手写内容迁到源目录或独立包，再启动；不要让两个包重复注册同一批物品 ID。
+启动时只有包变更或物品仍未注册才触发自动重载。新增基岩物品仍需重启对应服务。

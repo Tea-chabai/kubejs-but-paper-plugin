@@ -10,7 +10,6 @@ import org.mozilla.javascript.Undefined;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -49,6 +48,7 @@ public final class ScriptHost {
             };
             var PlayerEvents = {
               tick: function (fn) { __register('player.tick', null, fn); },
+              lethalDamage: function (fn) { __register('player.lethalDamage', null, fn); },
               joined: function (fn) { __register('player.joined', null, fn); },
               death: function (fn) { __register('player.death', null, fn); },
               respawn: function (fn) { __register('player.respawn', null, fn); },
@@ -125,8 +125,15 @@ public final class ScriptHost {
             cx.evaluateString(newScope, PRELUDE, "kubecraft-prelude.js", 1, null);
 
             for (File file : ordered) {
-                try (Reader reader = Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8)) {
-                    cx.evaluateReader(newScope, reader, file.getName(), 1, null);
+                try {
+                    String script = Files.readString(file.toPath(), StandardCharsets.UTF_8);
+                    if (isLegacyHaloScript(file, script)) {
+                        try (var replacement = this.plugin.getResource("scripts/halo_lifesave.js")) {
+                            if (replacement == null) throw new IOException("Missing built-in halo script");
+                            script = new String(replacement.readAllBytes(), StandardCharsets.UTF_8);
+                        }
+                    }
+                    cx.evaluateString(newScope, script, file.getName(), 1, null);
                     this.loadedScripts++;
                 } catch (IOException | RuntimeException e) {
                     this.plugin.getLogger().log(Level.WARNING, "Script error in " + file.getName(), e);
@@ -139,6 +146,21 @@ public final class ScriptHost {
             Context.exit();
         }
         this.plugin.getLogger().info("Loaded " + this.loadedScripts + " script(s), " + handlerCount() + " handler(s)");
+    }
+
+    // Use the fixed script for byte-equivalent stock installs without overwriting administrator files.
+    private boolean isLegacyHaloScript(File file, String script) {
+        String path = this.scriptsDir.toPath().relativize(file.toPath()).toString().replace('\\', '/');
+        if (!path.equals("halo_lifesave.js") && !path.equals("halos/lifesave.js")) return false;
+        try {
+            var digest = java.security.MessageDigest.getInstance("SHA-256");
+            String sha = java.util.HexFormat.of().formatHex(digest.digest(
+                    script.replace("\r\n", "\n").stripTrailing().getBytes(StandardCharsets.UTF_8)));
+            return sha.equals("fe4a351393f4e118fb695d13e0489eb9593a2aa1c4bdcd70a46be33f7910cffb")
+                    || sha.equals("e128cf4f6d532dad86c2945d29c1aa9d2f526ad3b2b9cd2f43df8f68a5ed1cda");
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     void register(String event, String filter, Function function) {
