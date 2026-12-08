@@ -17,7 +17,7 @@
 - [x] 配方删除/替换：`content/remove_recipes.yml`（ids / outputs / namespace）
 - [x] 自检命令：`/kubejs selftest`（9 项）
 - [ ] **修复 shift 左键复制物品**：`HaloForge` 取消事件后 `setCurrentItem` 可能不生效，改为直接写背包槽位
-- [x] 光环保命脚本回归：所有光环（alice / kei / hoshino）、头盔位/主手/副手、触发后消耗（2026-12-08 实测通过）
+- [x] 光环保命脚本回归：所有光环、头盔位/主手/副手、触发后消耗（2026-12-08 岩浆+火焰实战验证）
 - [ ] `halo_hoshino` 属性与描述补齐（定制物品，**不做配方**；保命效果已生效）
 - [x] 清理死代码：`/kubejs craft` 的残留方法（已删除）
 

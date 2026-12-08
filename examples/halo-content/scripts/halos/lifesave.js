@@ -13,6 +13,7 @@ PlayerEvents.lethalDamage(function (event) {
     }
 
     event.cancel();
+    console.info('halo lifesave: ' + player.getName() + ' dmg=' + event.damage + ' from ' + found.slot);
     KubeCraft.setHealth(player, 1.0);
     KubeCraft.effect(player, 'minecraft:absorption', 2400, 4);
     KubeCraft.effect(player, 'minecraft:instant_health', 20, 9);
