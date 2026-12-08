@@ -71,7 +71,6 @@ public final class KubeCraftPlugin extends JavaPlugin {
         if (!contentDirectory.isDirectory() && !contentDirectory.mkdirs()) {
             getLogger().severe("Cannot create content directory " + contentDirectory.getAbsolutePath());
         }
-        copyExamples();
 
         setupPlatform();
         KubeCraftAPI.init(this);
@@ -84,7 +83,6 @@ public final class KubeCraftPlugin extends JavaPlugin {
         }
 
         this.scriptHost = new ScriptHost(this);
-        copyScriptExamples();
         this.scriptHost.reload();
         Bukkit.getPluginManager().registerEvents(new ScriptListener(this.scriptHost), this);
         Bukkit.getPluginManager().registerEvents(this.dropTables, this);
@@ -402,36 +400,6 @@ public final class KubeCraftPlugin extends JavaPlugin {
         }
         this.scriptHost.reload();
         this.scriptHost.dispatch("server.loaded", null, null);
-    }
-
-    private void copyScriptExamples() {
-        if (!getConfig().getBoolean("content.generate-examples", true)) {
-            return;
-        }
-        File scripts = new File(getDataFolder(), "scripts");
-        // Halo behaviour lives in scripts/halos/, keep one canonical copy.
-        File target = new File(scripts, "halos/lifesave.js");
-        if (target.isFile()) {
-            return;
-        }
-        File parent = target.getParentFile();
-        if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
-            return;
-        }
-        copyResource("scripts/halo_lifesave.js", target);
-    }
-
-    private void copyExamples() {
-        if (!getConfig().getBoolean("content.generate-examples", true)) {
-            return;
-        }
-        File items = new File(getContentDirectory(), "items");
-        File recipes = new File(getContentDirectory(), "recipes");
-        if (items.isDirectory() && items.listFiles() != null && items.listFiles().length > 0) {
-            return;
-        }
-        copyResource("examples/items/example.yml", new File(items, "example.yml"));
-        copyResource("examples/recipes/example.yml", new File(recipes, "example.yml"));
     }
 
     private void copyResource(String resource, File target) {

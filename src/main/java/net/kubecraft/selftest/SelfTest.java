@@ -11,8 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 一组可重复执行的回归检查，覆盖内容加载、物品解析、配方产物、脚本、方块与成就包。
- * 全部通过返回 true；任何一项失败都会给出具体条目。
+ * 可重复执行的回归检查：内容加载、物品解析、标签、掉落、脚本、方块与成就包。
  */
 public final class SelfTest {
 
@@ -42,21 +41,7 @@ public final class SelfTest {
         }
         checks.add(new Check("全部物品可生成", brokenItems.isEmpty(), brokenItems.isEmpty() ? "ok" : String.join("; ", brokenItems)));
 
-        List<String> brokenRecipes = new ArrayList<>();
-        for (CustomRecipe recipe : this.plugin.registry().recipes()) {
-            if (this.plugin.registry().recipe(recipe.id()).isEmpty()) {
-                brokenRecipes.add(recipe.id() + ": 未注册");
-                continue;
-            }
-            try {
-                this.plugin.createItem(recipe.resultId(), Math.max(1, recipe.resultCount()));
-            } catch (ItemCreationException e) {
-                if (Material.matchMaterial(recipe.resultId().replace("minecraft:", "")) == null) {
-                    brokenRecipes.add(recipe.id() + " -> " + recipe.resultId() + ": " + e.getMessage());
-                }
-            }
-        }
-        java.util.List<String> brokenTags = new java.util.ArrayList<>();
+        List<String> brokenTags = new ArrayList<>();
         for (var entry : this.plugin.registry().tags().entrySet()) {
             for (String member : entry.getValue()) {
                 if (!this.plugin.registry().hasItem(member)) {
@@ -67,16 +52,31 @@ public final class SelfTest {
         checks.add(new Check("标签成员可解析", brokenTags.isEmpty(),
                 brokenTags.isEmpty() ? this.plugin.registry().tagCount() + " tags" : String.join("; ", brokenTags)));
 
+        List<String> brokenRecipes = new ArrayList<>();
+        for (CustomRecipe recipe : this.plugin.registry().recipes()) {
+            if (this.plugin.registry().recipe(recipe.id()).isEmpty()) {
+                brokenRecipes.add(recipe.id() + ": 未注册");
+                continue;
+            }
+            try {
+                this.plugin.createItem(recipe.resultId(), Math.max(1, recipe.resultCount()), recipe.resultComponents());
+            } catch (ItemCreationException e) {
+                if (Material.matchMaterial(recipe.resultId().replace("minecraft:", "")) == null) {
+                    brokenRecipes.add(recipe.id() + " -> " + recipe.resultId() + ": " + e.getMessage());
+                }
+            }
+        }
         checks.add(new Check("全部配方产物可解析", brokenRecipes.isEmpty(), brokenRecipes.isEmpty() ? "ok" : String.join("; ", brokenRecipes)));
 
-        boolean scripts = this.plugin.scriptHost() != null && this.plugin.scriptHost().loadedScripts() > 0;
-        java.util.List<String> dropErrors = this.plugin.dropTables().validate();
+        List<String> dropErrors = this.plugin.dropTables().validate();
         checks.add(new Check("掉落配置可解析", dropErrors.isEmpty(),
                 dropErrors.isEmpty() ? this.plugin.dropTables().blocks().size() + " blocks / "
                         + this.plugin.dropTables().entities().size() + " entities" : String.join("; ", dropErrors)));
 
+        boolean scripts = this.plugin.scriptHost() != null && this.plugin.scriptHost().loadedScripts() > 0;
         checks.add(new Check("脚本已加载", scripts,
-                scripts ? this.plugin.scriptHost().loadedScripts() + " 文件 / " + this.plugin.scriptHost().handlerCount() + " 处理器" : "无脚本"));
+                scripts ? this.plugin.scriptHost().loadedScripts() + " 文件 / "
+                        + this.plugin.scriptHost().handlerCount() + " 处理器" : "无脚本"));
 
         boolean forge = false;
         String forgeDetail = "CraftEngine 未启用";
@@ -91,21 +91,18 @@ public final class SelfTest {
         }
         checks.add(new Check("光环锻造台已注册", forge, forgeDetail));
 
+        boolean advancementSource = new java.io.File(this.plugin.getDataFolder(), "content/advancements").isDirectory();
         java.util.List<java.io.File> candidates = new java.util.ArrayList<>();
         for (org.bukkit.World world : Bukkit.getWorlds()) {
             candidates.add(new java.io.File(world.getWorldFolder(), "datapacks/kubecraft_advancements/pack.mcmeta"));
         }
         candidates.add(new java.io.File(Bukkit.getWorldContainer(), "world/datapacks/kubecraft_advancements/pack.mcmeta"));
-        java.io.File found = null;
-        for (java.io.File candidate : candidates) {
-            if (candidate.isFile()) {
-                found = candidate;
-                break;
-            }
+        boolean pack = true;
+        if (advancementSource) {
+            pack = candidates.stream().anyMatch(java.io.File::isFile);
         }
-        boolean pack = found != null;
-        String packDetail = pack ? found.getPath() : "缺少 pack.mcmeta（已查: " + candidates + "）";
-        checks.add(new Check("成就数据包已安装", pack, packDetail));
+        checks.add(new Check("成就数据包已安装", pack,
+                advancementSource ? (pack ? "ok" : "缺少 pack.mcmeta") : "未配置 content/advancements"));
 
         return checks;
     }

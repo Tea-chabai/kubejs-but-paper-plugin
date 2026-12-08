@@ -39,8 +39,8 @@
 
 1. 把 `kubejs-0.1.0.jar` 放进 `plugins/`；
 2. （可选）安装 CraftEngine 与 Geyser 扩展；
-3. 启动服务器，生成 `plugins/KubeJS/`；
-4. 编辑 `content/` 与 `scripts/`，执行 `/kubejs reload`。
+3. 启动服务器，生成 `plugins/KubeJS/`（**插件不内置任何示例内容**，目录初始为空）；
+4. 放入自己的 `content/` 与 `scripts/`，执行 `/kubejs reload`。
 
 > 从旧版本升级：首次启动会自动把 `plugins/KubeCraft/` 迁移到 `plugins/KubeJS/`。
 
@@ -216,7 +216,9 @@ gradlew.bat build      # Windows
 
 ## 现成内容包
 
-仓库内提供光环内容包示例：[`examples/halo-content`](examples/halo-content)，覆盖到 `plugins/KubeJS/` 即可使用，包含 9 个光环物品、100 条配方、资源包与保命脚本。
+仓库内提供光环内容包示例：[`examples/halo-content`](examples/halo-content)，覆盖到 `plugins/KubeJS/` 即可使用，包含 9 个光环物品、100 条配方、成就数据包、资源包与保命脚本。
+
+插件本身不打包任何模板资源：`content/` 为空时不会生成任何文件，成就也只在 `content/advancements/` 存在时才安装。
 
 ## 文档
 

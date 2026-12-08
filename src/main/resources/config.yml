@@ -3,12 +3,8 @@
 # 未写命名空间的 id 会补全成 <namespace>:<id>
 namespace: kubecraft
 
-content:
-  # 首次启动时复制 examples/ 下的示例文件到 content/ 目录
-  generate-examples: true
-
 advancements:
-  # 把内置成就数据包写入主世界的 datapacks/kubecraft_advancements（首次写入后需重启生效）
+  # 如果 content/advancements 存在，就把整棵目录写入主世界的 datapacks/kubecraft_advancements
   install: true
 
 craftengine:

@@ -23,6 +23,8 @@
 
 ## 进行中（2026-12-09）
 
+- [x] 移除插件内置模板资源（examples / scripts / advancements 改由内容包提供）
+
 - [x] 主光环脚本拆分到 `scripts/halos/`（脚本加载器支持子目录）
 - [x] 88 条 `unbreak_upgrade` 配方迁移到光环锻造台（产物带 `unbreakable` 组件，`ui_only`）
 - [x] 光环锻造台合成表：神秘碎片替代铁锭（插件自动写入 CE 方块配置）

@@ -26,11 +26,14 @@ plugins/KubeJS/
 │   ├── tags.yml            # 插件级标签
 │   ├── drops.yml           # 叠加 / 替换掉落
 │   ├── remove_recipes.yml  # 启动时删除的配方
+│   ├── advancements/       # 可选：整棵目录写入 world/datapacks/kubecraft_advancements
 │   └── resourcepack/       # 原样镜像进 CraftEngine 资源包
 └── scripts/                # Rhino 脚本 *.js
 ```
 
 插件会全量重写 `plugins/CraftEngine/resources/<pack-name>/`，不要手工修改那个目录。
+
+插件不内置任何示例或模板文件：`content/` 与 `scripts/` 初始为空，`content/advancements/` 不存在时也不会安装成就包。
 
 ---
 
