@@ -29,7 +29,7 @@
 | 组件 | 版本 | 必需 |
 | --- | --- | --- |
 | Paper | **26.3**（Java 25） | ✅ |
-| CraftEngine | 26.11 | 可选（缺省时降级为原版物品 + Bukkit 配方） |
+| CraftEngine | 26.11 | **自定义方块必需**；仅用物品/配方时可选（降级为原版物品 + Bukkit 配方） |
 | Geyser + Floodgate + CE Geyser 扩展 | 2.12.x / 2.2.x / 26.11 | 可选（仅基岩版需要） |
 | PlaceholderAPI | 任意 | 可选（物品名/描述占位符） |
 
@@ -230,6 +230,7 @@ gradlew.bat build      # Windows
 
 ## 已知限制
 
+- **自定义方块重度依赖 CraftEngine**：Paper 没有方块注册 API，没有 CE 就没有光环锻造台和任何自定义方块（原因与降级矩阵见 [CONTENT_GUIDE 第 16 节](docs/CONTENT_GUIDE.md)）；
 - 不做流体 / 实体注册（插件服基于原版生物修改即可）；
 - 不做客户端脚本与客户端 UI（Paper 没有客户端）；
 - CE 自定义物品本质是「原版基底 + 组件」，因此插件级标签不是原版 item tag；

@@ -391,3 +391,28 @@ replace:
 - 客户端脚本与客户端 UI；
 - 原版 item tag（CE 自定义物品没有独立 id）；
 - `result.components` 已支持：目前会应用 `unbreakable`，其它组件解析后忽略。
+
+## 16. 自定义方块与 CraftEngine 的关系（重要）
+
+**自定义方块重度依赖 CraftEngine，没有 CE 就没有自定义方块。**
+
+原因：Paper 插件没有“注册新方块”的 API。CE 能做到，是因为它劫持了原版方块的未使用状态（例如 note_block 的 state），再通过 NMS 挂上自定义模型、碰撞和交互。自己实现等价层等于重写 CE 的方块状态分配器，且需要跟随每个 Minecraft 版本逆向，因此本项目不做。
+
+具体影响：
+
+| 场景 | 有 CraftEngine | 没有 CraftEngine |
+| --- | --- | --- |
+| 光环锻造台 `kubecraft:halo_forge` | 可用（方块 + GUI） | **不可用**，`/kubejs selftest` 该检查项会失败 |
+| 其它自定义方块 | 通过 CE 方块配置注册 | 不可用 |
+| 自定义物品 | 完整（模型/贴图/基岩数据） | 降级为原版材质 + PDC 标记，无自定义模型 |
+| 配方 | CE 注册 | Bukkit 原版配方（Java 可用） |
+| 基岩端 | 物品与方块都同步 | 无 |
+| 标签 / 掉落 / 脚本 / 事件 | 不受影响 | 不受影响 |
+
+约定：
+
+- 方块配置由插件生成到 `plugins/CraftEngine/resources/<pack-name>/configuration/blocks/`，该目录**归插件所有**；
+- 不要往这个生成目录里手写内容；发现手改或外来包时，插件会把旧包备份为 `<pack-name>.bak-<时间戳>` 再接管；
+- 需要自己的方块包时，请放到 CraftEngine 的独立资源包里，不要和生成包重名；
+- 基岩端的方块外观由 CE 的基岩打包流程生成，Java 端换了模型后基岩端需要重启服务器/Geyser 才会更新。
+
