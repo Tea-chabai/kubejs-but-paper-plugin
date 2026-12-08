@@ -311,9 +311,17 @@ public final class KubeCraftPlugin extends JavaPlugin {
     }
 
     public ItemStack createItem(String id, int amount) throws ItemCreationException {
-        CustomItem definition = this.registry.item(id)
-                .orElseThrow(() -> new ItemCreationException("未知物品: " + id));
-        return this.itemFactory.create(definition, amount);
+        CustomItem definition = this.registry.item(id).orElse(null);
+        if (definition != null) {
+            return this.itemFactory.create(definition, amount);
+        }
+        // Vanilla results (e.g. an unbreakable bow produced by a smithing recipe) are valid too.
+        org.bukkit.Material material = org.bukkit.Material.matchMaterial(
+                id.startsWith("minecraft:") ? id.substring("minecraft:".length()) : id);
+        if (material == null || material.isAir()) {
+            throw new ItemCreationException("未知物品: " + id);
+        }
+        return new ItemStack(material, Math.max(1, amount));
     }
 
     public boolean giveItem(Player player, String id, int amount) throws ItemCreationException {

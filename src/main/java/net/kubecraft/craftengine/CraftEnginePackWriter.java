@@ -285,7 +285,7 @@ public final class CraftEnginePackWriter {
 
         Map<String, Object> state = new LinkedHashMap<>();
         state.put("auto_state", "solid");
-        state.put("model", Map.of("path", "minecraft:block/smithing_table"));
+        state.put("model", Map.of("path", "kubecraft:block/halo_forge"));
 
         Map<String, Object> block = new LinkedHashMap<>();
         block.put("loot", Map.of("template", "default:loot_table/self"));
@@ -298,7 +298,7 @@ public final class CraftEnginePackWriter {
 
         Map<String, Object> item = new LinkedHashMap<>();
         item.put("data", data);
-        item.put("model", "minecraft:block/smithing_table");
+        item.put("model", "kubecraft:block/halo_forge");
         item.put("behavior", behavior);
 
         Map<String, Object> recipe = new LinkedHashMap<>();

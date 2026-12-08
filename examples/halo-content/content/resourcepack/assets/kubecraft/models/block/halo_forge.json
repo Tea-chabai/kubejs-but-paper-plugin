@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "kubecraft:block/halo_forge_bottom",
+    "east": "kubecraft:block/halo_forge_front",
+    "north": "kubecraft:block/halo_forge_side",
+    "particle": "kubecraft:block/halo_forge_front",
+    "south": "kubecraft:block/halo_forge_side",
+    "up": "kubecraft:block/halo_forge_top",
+    "west": "kubecraft:block/halo_forge_front"
+  }
+}
