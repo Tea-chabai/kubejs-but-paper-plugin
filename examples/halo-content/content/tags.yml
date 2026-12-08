@@ -1,0 +1,12 @@
+tags:
+  kubecraft:halos:
+    - kubecraft:halo_alice
+    - kubecraft:halo_kei
+    - kubecraft:halo_hoshino
+  kubecraft:halo_templates:
+    - kubecraft:halo_upgrade_template
+    - kubecraft:unbreak_upgrade_template
+  kubecraft:halo_compounds:
+    - kubecraft:unsafe_compound_alice
+    - kubecraft:unsafe_compound_kei
+    - kubecraft:unsafe_compound_unbreak

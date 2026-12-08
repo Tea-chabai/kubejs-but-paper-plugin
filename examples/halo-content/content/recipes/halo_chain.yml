@@ -1,0 +1,186 @@
+# 光环链配方（26.2xiaoqiaosi 迁移，原 OP 方块已替换为 kubecraft 物品）
+recipes:
+  mystery_fragment:
+    type: shaped
+    pattern:
+      - "ERE"
+      - "RNR"
+      - "EDE"
+    ingredients:
+      E: minecraft:netherite_ingot
+      R: minecraft:echo_shard
+      N: minecraft:nether_star
+      D: minecraft:dragon_breath
+    result:
+      id: kubecraft:mystery_fragment
+      count: 1
+    category: misc
+    group: halo
+
+  halo_upgrade_template:
+    type: shaped
+    pattern:
+      - "DYD"
+      - "DTD"
+      - "DRD"
+    ingredients:
+      D: minecraft:netherite_ingot
+      Y: minecraft:heart_of_the_sea
+      T: minecraft:nether_star
+      R: kubecraft:mystery_fragment
+    result:
+      id: kubecraft:halo_upgrade_template
+      count: 1
+    category: misc
+    group: halo
+
+  halo_upgrade_template_duplicate:
+    type: shaped
+    pattern:
+      - "DYD"
+      - "DTD"
+      - "ERE"
+    ingredients:
+      D: minecraft:netherite_ingot
+      Y: kubecraft:halo_upgrade_template
+      T: minecraft:nether_star
+      E: minecraft:echo_shard
+      R: minecraft:dragon_breath
+    result:
+      id: kubecraft:halo_upgrade_template
+      count: 2
+    category: misc
+    group: halo
+
+  unsafe_compound_alice:
+    type: shaped
+    pattern:
+      - "SBS"
+      - "SNS"
+      - "SSS"
+    ingredients:
+      S: kubecraft:mystery_fragment
+      B: minecraft:lapis_block
+      N: minecraft:nether_star
+    result:
+      id: kubecraft:unsafe_compound_alice
+      count: 1
+    category: misc
+    group: halo
+
+  unsafe_compound_kei:
+    type: shaped
+    pattern:
+      - "SBS"
+      - "SNS"
+      - "SSS"
+    ingredients:
+      S: kubecraft:mystery_fragment
+      B: minecraft:redstone_block
+      N: minecraft:nether_star
+    result:
+      id: kubecraft:unsafe_compound_kei
+      count: 1
+    category: misc
+    group: halo
+
+  unsafe_compound_unbreak:
+    type: shaped
+    pattern:
+      - "SSS"
+      - "SNS"
+      - "SSS"
+    ingredients:
+      S: kubecraft:mystery_fragment
+      N: minecraft:heavy_core
+    result:
+      id: kubecraft:unsafe_compound_unbreak
+      count: 1
+    category: misc
+    group: halo
+
+  unbreak_upgrade_template:
+    type: shaped
+    pattern:
+      - "SHS"
+      - "OCO"
+      - "SOS"
+    ingredients:
+      O: kubecraft:mystery_fragment
+      S: minecraft:nether_star
+      H: minecraft:heart_of_the_sea
+      C: minecraft:heavy_core
+    result:
+      id: kubecraft:unbreak_upgrade_template
+      count: 1
+    category: misc
+    group: halo
+
+  unbreak_upgrade_template_duplicate:
+    type: shaped
+    pattern:
+      - "NSN"
+      - "NCN"
+      - "#D#"
+    ingredients:
+      "#": minecraft:disc_fragment_5
+      S: kubecraft:unbreak_upgrade_template
+      C: minecraft:nether_star
+      D: minecraft:dragon_breath
+      N: minecraft:netherite_ingot
+    result:
+      id: kubecraft:unbreak_upgrade_template
+      count: 2
+    category: misc
+    group: halo
+
+  dragon_egg:
+    type: shaped
+    pattern:
+      - "DED"
+      - "EHE"
+      - "DBD"
+    ingredients:
+      D: minecraft:disc_fragment_5
+      E: minecraft:end_crystal
+      H: minecraft:heart_of_the_sea
+      B: minecraft:dragon_breath
+    result:
+      id: minecraft:dragon_egg
+      count: 1
+    category: misc
+    group: halo
+
+  enchanted_golden_apple:
+    type: shaped
+    pattern:
+      - "GQG"
+      - "GOG"
+      - "GGG"
+    ingredients:
+      G: minecraft:gold_block
+      Q: minecraft:enchanted_golden_apple
+      O: minecraft:golden_apple
+    result:
+      id: minecraft:enchanted_golden_apple
+      count: 2
+    category: misc
+    group: halo
+
+  halo_alice:
+    type: smithing_transform
+    template: kubecraft:halo_upgrade_template
+    base: minecraft:netherite_helmet
+    addition: kubecraft:unsafe_compound_alice
+    result:
+      id: kubecraft:halo_alice
+      count: 1
+
+  halo_kei:
+    type: smithing_transform
+    template: kubecraft:halo_upgrade_template
+    base: minecraft:netherite_helmet
+    addition: kubecraft:unsafe_compound_kei
+    result:
+      id: kubecraft:halo_kei
+      count: 1

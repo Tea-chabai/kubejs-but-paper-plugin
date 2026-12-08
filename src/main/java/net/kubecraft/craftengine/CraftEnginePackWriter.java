@@ -65,6 +65,9 @@ public final class CraftEnginePackWriter {
 
         Map<String, Object> recipes = new LinkedHashMap<>();
         for (CustomRecipe recipe : registry.recipes()) {
+            if (recipe.uiOnly()) {
+                continue;
+            }
             recipes.put(recipe.id(), this.toCraftEngineRecipe(recipe));
         }
         if (!recipes.isEmpty()) {
@@ -298,8 +301,15 @@ public final class CraftEnginePackWriter {
         item.put("model", "minecraft:block/smithing_table");
         item.put("behavior", behavior);
 
+        Map<String, Object> recipe = new LinkedHashMap<>();
+        recipe.put("type", "shaped");
+        recipe.put("pattern", List.of("MM", "PP", "PP"));
+        recipe.put("ingredients", Map.of("M", "kubecraft:mystery_fragment", "P", "#minecraft:planks"));
+        recipe.put("result", Map.of("id", HaloForge.BLOCK_ID, "count", 1));
+
         Map<String, Object> root = new LinkedHashMap<>();
         root.put("items", Map.of(HaloForge.BLOCK_ID, item));
+        root.put("recipes", Map.of(HaloForge.BLOCK_ID, recipe));
         File file = new File(this.packDir, "configuration/blocks/halo_forge.yml");
         writeYaml(file, root);
     }

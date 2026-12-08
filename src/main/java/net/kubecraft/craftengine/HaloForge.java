@@ -279,7 +279,7 @@ public final class HaloForge implements Listener {
             if (matches(template, recipe.template()) && matches(base, recipe.base()) && matches(addition, recipe.addition())) {
                 holder.recipe = recipe;
                 try {
-                    holder.inventory.setItem(SLOT_RESULT, this.plugin.createItem(recipe.resultId(), recipe.resultCount()));
+                    holder.inventory.setItem(SLOT_RESULT, this.plugin.createItem(recipe.resultId(), recipe.resultCount(), recipe.resultComponents()));
                 } catch (ItemCreationException ignored) {
                     holder.recipe = null;
                 }
@@ -308,7 +308,7 @@ public final class HaloForge implements Listener {
             return;
         }
         try {
-            ItemStack result = this.plugin.createItem(recipe.resultId(), recipe.resultCount());
+            ItemStack result = this.plugin.createItem(recipe.resultId(), recipe.resultCount(), recipe.resultComponents());
             shrink(holder.inventory, SLOT_TEMPLATE);
             shrink(holder.inventory, SLOT_BASE);
             shrink(holder.inventory, SLOT_ADDITION);

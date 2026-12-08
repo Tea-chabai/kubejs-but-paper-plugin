@@ -214,6 +214,10 @@ gradlew.bat build      # Windows
 
 ---
 
+## 现成内容包
+
+仓库内提供光环内容包示例：[`examples/halo-content`](examples/halo-content)，覆盖到 `plugins/KubeJS/` 即可使用，包含 9 个光环物品、100 条配方、资源包与保命脚本。
+
 ## 文档
 
 - [内容开发指南](docs/CONTENT_GUIDE.md) —— 物品/配方/标签/掉落/资源包/事件全部字段与示例

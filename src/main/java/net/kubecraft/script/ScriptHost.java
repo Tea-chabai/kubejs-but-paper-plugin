@@ -105,9 +105,14 @@ public final class ScriptHost {
             this.plugin.getLogger().warning("Cannot create scripts directory " + this.scriptsDir.getAbsolutePath());
             return;
         }
-        File[] files = this.scriptsDir.listFiles((dir, name) -> name.toLowerCase().endsWith(".js"));
-        List<File> ordered = files == null ? List.of() : new ArrayList<>(Arrays.asList(files));
-        ordered.sort((a, b) -> a.getName().compareToIgnoreCase(b.getName()));
+        List<File> ordered = new ArrayList<>();
+        try (var paths = java.nio.file.Files.walk(this.scriptsDir.toPath())) {
+            paths.filter(path -> path.toString().toLowerCase().endsWith(".js"))
+                    .forEach(path -> ordered.add(path.toFile()));
+        } catch (IOException e) {
+            this.plugin.getLogger().log(Level.WARNING, "Could not scan the scripts directory", e);
+        }
+        ordered.sort((a, b) -> a.getAbsolutePath().compareToIgnoreCase(b.getAbsolutePath()));
 
         Context cx = Context.enter();
         try {

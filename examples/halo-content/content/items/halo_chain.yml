@@ -1,0 +1,367 @@
+# 光环链物品（由 26.2xiaoqiaosi 数据包迁移，OP 方块替换为自定义物品）
+
+items:
+  mystery_fragment:
+    material: paper
+    name: "<!i><light_purple>神秘碎片"
+    lore:
+      - "<gray><i>依靠三只远古巨兽的力量得来的碎片"
+    item_model: archive_halo:mystery_fragment
+    texture: archive_halo:item/mystery_fragment
+    max_stack_size: 8
+    components:
+      custom_data:
+        halo_shared: 1
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/mystery_fragment
+
+  halo_upgrade_template:
+    material: netherite_upgrade_smithing_template
+    name: "<!i><yellow>光环升级锻造模板"
+    lore:
+      - "<gray><i>在锻造台上与不稳定络合物一同使用"
+      - "<dark_red><i>或许能锻造出不应存在这个世界的物品"
+    item_model: archive_halo:halo_upgrade_smithing_template
+    texture: archive_halo:item/halo_upgrade_smithing_template
+    max_stack_size: 16
+    components:
+      rarity: epic
+      custom_data:
+        halo_template: 1
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/halo_upgrade_smithing_template
+
+  unbreak_upgrade_template:
+    material: netherite_upgrade_smithing_template
+    name: "<!i><aqua>无尽锻造模板"
+    lore:
+      - "<gray><i>在锻造台上与装备、不稳定络合物[无法破坏]一同使用"
+      - "<gray><i>赋予装备无法破坏、免疫火焰与爆炸的特性"
+      - "<dark_red><i>或许只有仙人掌与[刻意的游戏设计]能把它从你手里夺走"
+    item_model: archive_halo:unbreak_upgrade_smithing_template
+    texture: archive_halo:item/unbreak_upgrade_smithing_template
+    max_stack_size: 16
+    components:
+      rarity: epic
+      custom_data:
+        unbreak_template: 1
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/unbreak_upgrade_smithing_template
+
+  unsafe_compound_alice:
+    material: paper
+    name: "<!i><light_purple>不稳定络合物[alice]"
+    lore:
+      - "<gray><i>含有无法扼制的巨量的能量络合物"
+      - "<gray><i>下界之星的能量使其拥有了扭转生死的能力"
+      - "<gray><i>如果能更进一步达到极致......"
+      - "<dark_red><i>或许能锻造出不应存在这个世界的物品"
+    item_model: archive_halo:temp
+    texture: archive_halo:item/temp
+    max_stack_size: 1
+    components:
+      custom_data:
+        temp: 1
+      death_protection:
+        death_effects:
+          - type: minecraft:play_sound
+            sound: minecraft:block.respawn_anchor.deplete
+          - type: minecraft:clear_all_effects
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/temp
+
+  unsafe_compound_kei:
+    material: paper
+    name: "<!i><light_purple>不稳定络合物[kei]"
+    lore:
+      - "<gray><i>含有无法扼制的巨量的能量络合物"
+      - "<gray><i>下界之星的能量使其拥有了扭转生死的能力"
+      - "<gray><i>如果能更进一步达到极致......"
+      - "<dark_red><i>或许能锻造出不应存在这个世界的物品"
+    item_model: archive_halo:temp
+    texture: archive_halo:item/temp
+    max_stack_size: 1
+    components:
+      custom_data:
+        temp: 1
+      death_protection:
+        death_effects:
+          - type: minecraft:play_sound
+            sound: minecraft:block.respawn_anchor.deplete
+          - type: minecraft:clear_all_effects
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/temp
+
+  unsafe_compound_unbreak:
+    material: paper
+    name: "<!i><light_purple>不稳定络合物[无法破坏]"
+    lore:
+      - "<gray><i>含有无法扼制的巨量的能量络合物"
+      - "<gray><i>能量已然到达了极致"
+      - "<gray><i>只需要一个契机"
+      - "<dark_red><i>或许能锻造出永存于世的装备"
+    item_model: archive_halo:temp
+    texture: archive_halo:item/temp
+    max_stack_size: 1
+    components:
+      custom_data:
+        temp: 1
+      death_protection:
+        death_effects:
+          - type: minecraft:play_sound
+            sound: minecraft:block.respawn_anchor.deplete
+          - type: minecraft:clear_all_effects
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/temp
+
+  halo_alice:
+    material: netherite_helmet
+    name: "<!i><aqua><u>alice的光环"
+    lore:
+      - "<aqua>邦邦卡邦！！！"
+      - "<gray><i>戴上后会获得鸡窝托斯超人的力量"
+    item_model: archive_halo:alice
+    texture: archive_halo:item/alice
+    max_stack_size: 1
+    components:
+      rarity: epic
+      max_damage: 1024
+      enchantment_glint_override: true
+      equippable:
+        slot: head
+        equip_sound: minecraft:block.respawn_anchor.charge
+        allowed_entities: minecraft:player
+      custom_data:
+        alice_halo: 1
+      attribute_modifiers:
+        - type: minecraft:armor
+          id: kubecraft:alice_01
+          amount: 8.0
+          operation: add_value
+          slot: head
+        - type: minecraft:armor_toughness
+          id: kubecraft:alice_02
+          amount: 16.0
+          operation: add_value
+          slot: head
+        - type: minecraft:attack_damage
+          id: kubecraft:alice_03
+          amount: 7.2
+          operation: add_value
+          slot: head
+        - type: minecraft:attack_speed
+          id: kubecraft:alice_04
+          amount: 8.0
+          operation: add_value
+          slot: head
+        - type: minecraft:max_health
+          id: kubecraft:alice_05
+          amount: 16.0
+          operation: add_value
+          slot: head
+        - type: minecraft:explosion_knockback_resistance
+          id: kubecraft:alice_06
+          amount: 4.0
+          operation: add_value
+          slot: head
+        - type: minecraft:oxygen_bonus
+          id: kubecraft:alice_07
+          amount: 16.0
+          operation: add_value
+          slot: head
+        - type: minecraft:safe_fall_distance
+          id: kubecraft:alice_08
+          amount: 16.0
+          operation: add_value
+          slot: head
+        - type: minecraft:water_movement_efficiency
+          id: kubecraft:alice_09
+          amount: 0.8
+          operation: add_value
+          slot: head
+        - type: minecraft:sneaking_speed
+          id: kubecraft:alice_10
+          amount: 1.6
+          operation: add_value
+          slot: head
+        - type: minecraft:flying_speed
+          id: kubecraft:alice_11
+          amount: 0.8
+          operation: add_value
+          slot: head
+      death_protection:
+        death_effects:
+          - type: minecraft:play_sound
+            sound: minecraft:block.respawn_anchor.deplete
+          - type: minecraft:clear_all_effects
+          - type: minecraft:apply_effects
+            effects:
+              - id: minecraft:absorption
+                amplifier: 4
+                duration: 2400
+                show_icon: true
+              - id: minecraft:instant_health
+                amplifier: 9
+                duration: 20
+                show_particles: false
+                show_icon: false
+              - id: minecraft:resistance
+                amplifier: 1
+                duration: 1200
+                show_icon: true
+              - id: minecraft:fire_resistance
+                duration: 9600
+                show_icon: true
+              - id: minecraft:regeneration
+                amplifier: 4
+                duration: 600
+                show_particles: false
+                show_icon: false
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/alice
+
+  halo_kei:
+    material: netherite_helmet
+    name: "<!i><red><u>kei的光环"
+    lore:
+      - "<dark_red>王女大人..."
+      - "<gray><i>戴上后会获得鸡窝托斯超人的力量"
+    item_model: archive_halo:kei
+    texture: archive_halo:item/kei
+    max_stack_size: 1
+    components:
+      rarity: epic
+      max_damage: 1024
+      enchantment_glint_override: true
+      equippable:
+        slot: head
+        equip_sound: minecraft:block.respawn_anchor.charge
+        allowed_entities: minecraft:player
+      custom_data:
+        kei_halo: 1
+      attribute_modifiers:
+        - type: minecraft:armor
+          id: kubecraft:kei_01
+          amount: 8.0
+          operation: add_value
+          slot: head
+        - type: minecraft:armor_toughness
+          id: kubecraft:kei_02
+          amount: 20.0
+          operation: add_value
+          slot: head
+        - type: minecraft:attack_damage
+          id: kubecraft:kei_03
+          amount: 9.0
+          operation: add_value
+          slot: head
+        - type: minecraft:attack_speed
+          id: kubecraft:kei_04
+          amount: 8.0
+          operation: add_value
+          slot: head
+        - type: minecraft:max_health
+          id: kubecraft:kei_05
+          amount: 20.0
+          operation: add_value
+          slot: head
+        - type: minecraft:explosion_knockback_resistance
+          id: kubecraft:kei_06
+          amount: 4.0
+          operation: add_value
+          slot: head
+        - type: minecraft:oxygen_bonus
+          id: kubecraft:kei_07
+          amount: 16.0
+          operation: add_value
+          slot: head
+        - type: minecraft:safe_fall_distance
+          id: kubecraft:kei_08
+          amount: 16.0
+          operation: add_value
+          slot: head
+        - type: minecraft:water_movement_efficiency
+          id: kubecraft:kei_09
+          amount: 0.8
+          operation: add_value
+          slot: head
+        - type: minecraft:sneaking_speed
+          id: kubecraft:kei_10
+          amount: 1.6
+          operation: add_value
+          slot: head
+        - type: minecraft:flying_speed
+          id: kubecraft:kei_11
+          amount: 0.8
+          operation: add_value
+          slot: head
+      death_protection:
+        death_effects:
+          - type: minecraft:play_sound
+            sound: minecraft:block.respawn_anchor.deplete
+          - type: minecraft:clear_all_effects
+          - type: minecraft:apply_effects
+            effects:
+              - id: minecraft:absorption
+                amplifier: 4
+                duration: 2400
+                show_icon: true
+              - id: minecraft:instant_health
+                amplifier: 9
+                duration: 20
+                show_particles: false
+                show_icon: false
+              - id: minecraft:resistance
+                amplifier: 1
+                duration: 1200
+                show_icon: true
+              - id: minecraft:fire_resistance
+                duration: 9600
+                show_icon: true
+              - id: minecraft:regeneration
+                amplifier: 4
+                duration: 600
+                show_particles: false
+                show_icon: false
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/kei
+
+  halo_hoshino:
+    material: netherite_helmet
+    name: "<!i><gold><u>hoshino的光环"
+    lore:
+      - "<gold>大叔的悠哉日常"
+      - "<gray><i>戴上后会获得鸡窝托斯超人的力量"
+    item_model: archive_halo:hoshino
+    texture: archive_halo:item/hoshino
+    max_stack_size: 1
+    components:
+      rarity: epic
+      max_damage: 1024
+      enchantment_glint_override: true
+      equippable:
+        slot: head
+        equip_sound: minecraft:block.respawn_anchor.charge
+        allowed_entities: minecraft:player
+      custom_data:
+        hoshino_halo: 1
+    craftengine:
+      model:
+        type: minecraft:model
+        path: archive_halo:item/hoshino

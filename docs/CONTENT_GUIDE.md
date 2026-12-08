@@ -185,6 +185,30 @@ recipes:
 
 `template` / `base` / `addition` 都支持 `#tag` 引用，例如 `#kubecraft:halo_templates`。
 
+`ui_only: true` 的配方不会注册到 CraftEngine，只在自定义站台（光环锻造台）里生效：
+
+```yaml
+recipes:
+  kubecraft:unbreak_bow:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:bow
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:bow
+      components:
+        unbreakable: {}
+```
+
+光环锻造台的合成表由插件自动写入 CraftEngine 方块配置：
+
+```text
+神秘碎片  神秘碎片
+木板      木板
+木板      木板
+```
+
 ---
 
 ## 6. 资源包
@@ -362,4 +386,4 @@ replace:
 - 流体 / 实体注册（Paper 无注册表入口）；
 - 客户端脚本与客户端 UI；
 - 原版 item tag（CE 自定义物品没有独立 id）；
-- `result.components`（配方产物带组件）尚未实现，路线图中。
+- `result.components` 已支持：目前会应用 `unbreakable`，其它组件解析后忽略。

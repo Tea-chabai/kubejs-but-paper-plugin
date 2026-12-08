@@ -26,15 +26,15 @@
 - **预期**：依次出现以下 4 行（顺序固定，内容随内容数量变化）：
   1. `[KubeJS] CraftEngine detected: items and Bedrock resource pack are generated through it.`
   2. `[KubeJS] Generated CraftEngine pack 'kubecraft': 13 items, 17 recipes, N placeholder textures`
-  3. `[KubeJS] CraftEngine reload finished (first): 13/13 KubeJS items available`
+  3. `[KubeJS] CraftEngine reload finished (first): 9/9 KubeJS items available`
   4. `[KubeJS] KubeJS enabled: 13 items, 17 recipes, platform=CraftEngine`
   另有脚本行：`[KubeJS] Loaded 1 script(s), 1 handler(s)`
 - **失败看**：
   - 出现 `CraftEngine not installed: items fall back to plain Bukkit stacks and Bedrock clients will not get them.` → CE 未加载，全部基岩用例作废。
   - 出现 `CraftEngine did not load item <id>` → 该物品没进 CE，先修内容再测。
-  - 行 3 数字不是 `13/13` → `/kubejs list` 看哪些是“待重载”。
+  - 行 3 数字不是 `9/9` → `/kubejs list` 看哪些是“待重载”。
 
-> 基线数字 `13 items / 17 recipes` 是本机当前内容（`content/items` 3 个文件、`content/recipes` 4 个文件）的实测值。**如果你改过 content，请以 `/kubejs list` 实际条目数为准**，不要当成本用例失败。
+> 基线数字 `9 items / 100 recipes` 是本机当前内容（`content/items` 3 个文件、`content/recipes` 4 个文件）的实测值。**如果你改过 content，请以 `/kubejs list` 实际条目数为准**，不要当成本用例失败。
 
 ### EP-02 待测文件与目录位置确认
 
@@ -549,7 +549,7 @@
 - **预期**（顺序固定）：
   ```
   正在重载内容...
-  重载完成: 13 个物品, 17 个配方
+  重载完成: 9 个物品, 100 个配方
   提示：新增物品需要重启服务器后基岩版客户端才会注册。
   ```
   （第三条仅在有 CraftEngine 时出现；若有内容错误，第二条变黄字 `重载完成(有错误): ...` 并追加红色 ` - <错误>`）
@@ -558,8 +558,8 @@
 ### RG-02 reload 后 CraftEngine 侧仍完整
 
 - **步骤**：`/kubejs reload`，等 CE 重载完成（约 2 秒），再看日志与 `/kubejs list`。
-- **预期**：`Generated CraftEngine pack 'kubecraft': 13 items, 17 recipes, ...` → `CraftEngine reload finished (later): 13/13 KubeJS items available`；`/kubejs list` 全部“就绪”。
-- **失败看**：行尾不是 `13/13` 或出现 `CraftEngine did not load item <id>` → 生成的 pack 有问题。
+- **预期**：`Generated CraftEngine pack 'kubecraft': 13 items, 17 recipes, ...` → `CraftEngine reload finished (later): 9/9 KubeJS items available`；`/kubejs list` 全部“就绪”。
+- **失败看**：行尾不是 `9/9` 或出现 `CraftEngine did not load item <id>` → 生成的 pack 有问题。
 
 ### RG-03 `/kubejs validate`
 
@@ -641,7 +641,7 @@
   3. 还原文件，`/kubejs reload`。
 - **预期**：
   1. 聊天：`重载完成(有错误): 0 个物品, 0 个配方`（或物品数明显下降）+ 红色错误行；日志 `[content] <错误>`；`/kubejs validate` 列出同样的错误；
-  2. 还原后恢复到 `13 个物品, 17 个配方`，`validate` 通过。
+  2. 还原后恢复到 `9 个物品, 100 个配方`，`validate` 通过。
 - **失败看**：服务器崩溃/玩家数据异常 → `ContentLoader` 的异常未兜住（回归信号，优先级高）。
 
 ### RG-12 CraftEngine 未安装时的兜底（可选，改环境）

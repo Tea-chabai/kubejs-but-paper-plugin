@@ -1,0 +1,971 @@
+# 88 条无法破坏升级配方：使用光环锻造台（template + base + addition）
+# ui_only: true 表示只在光环锻造台 GUI 生效，不注册到 CraftEngine
+recipes:
+  kubecraft:unbreak_bow:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:bow
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:bow
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_brush:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:brush
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:brush
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_carrot_on_a_stick:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:carrot_on_a_stick
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:carrot_on_a_stick
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_chainmail_boots:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:chainmail_boots
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:chainmail_boots
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_chainmail_chestplate:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:chainmail_chestplate
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:chainmail_chestplate
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_chainmail_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:chainmail_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:chainmail_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_chainmail_leggings:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:chainmail_leggings
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:chainmail_leggings
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_axe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_axe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_axe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_boots:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_boots
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_boots
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_chestplate:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_chestplate
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_chestplate
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_hoe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_hoe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_hoe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_horse_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_horse_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_horse_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_leggings:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_leggings
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_leggings
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_nautilus_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_nautilus_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_nautilus_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_pickaxe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_pickaxe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_pickaxe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_shovel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_shovel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_shovel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_copper_sword:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:copper_sword
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:copper_sword
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_crossbow:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:crossbow
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:crossbow
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_axe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_axe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_axe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_boots:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_boots
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_boots
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_chestplate:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_chestplate
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_chestplate
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_hoe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_hoe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_hoe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_horse_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_horse_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_horse_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_leggings:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_leggings
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_leggings
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_nautilus_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_nautilus_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_nautilus_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_pickaxe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_pickaxe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_pickaxe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_shovel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_shovel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_shovel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_diamond_sword:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:diamond_sword
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:diamond_sword
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_elytra:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:elytra
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:elytra
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_fishing_rod:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:fishing_rod
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:fishing_rod
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_flint_and_steel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:flint_and_steel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:flint_and_steel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_axe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_axe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_axe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_boots:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_boots
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_boots
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_chestplate:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_chestplate
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_chestplate
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_hoe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_hoe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_hoe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_horse_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_horse_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_horse_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_leggings:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_leggings
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_leggings
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_nautilus_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_nautilus_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_nautilus_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_pickaxe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_pickaxe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_pickaxe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_shovel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_shovel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_shovel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_golden_sword:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:golden_sword
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:golden_sword
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_axe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_axe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_axe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_boots:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_boots
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_boots
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_chestplate:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_chestplate
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_chestplate
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_hoe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_hoe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_hoe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_horse_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_horse_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_horse_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_leggings:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_leggings
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_leggings
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_nautilus_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_nautilus_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_nautilus_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_pickaxe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_pickaxe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_pickaxe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_shovel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_shovel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_shovel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_iron_sword:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:iron_sword
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:iron_sword
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_leather_boots:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:leather_boots
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:leather_boots
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_leather_chestplate:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:leather_chestplate
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:leather_chestplate
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_leather_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:leather_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:leather_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_leather_horse_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:leather_horse_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:leather_horse_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_leather_leggings:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:leather_leggings
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:leather_leggings
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_mace:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:mace
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:mace
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_axe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_axe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_axe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_boots:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_boots
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_boots
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_chestplate:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_chestplate
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_chestplate
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_hoe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_hoe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_hoe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_horse_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_horse_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_horse_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_leggings:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_leggings
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_leggings
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_nautilus_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_nautilus_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_nautilus_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_pickaxe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_pickaxe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_pickaxe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_shovel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_shovel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_shovel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_netherite_sword:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:netherite_sword
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:netherite_sword
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_shears:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:shears
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:shears
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_shield:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:shield
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:shield
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_stone_axe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:stone_axe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:stone_axe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_stone_hoe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:stone_hoe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:stone_hoe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_stone_pickaxe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:stone_pickaxe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:stone_pickaxe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_stone_shovel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:stone_shovel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:stone_shovel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_stone_sword:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:stone_sword
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:stone_sword
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_trident:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:trident
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:trident
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_turtle_helmet:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:turtle_helmet
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:turtle_helmet
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_warped_fungus_on_a_stick:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:warped_fungus_on_a_stick
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:warped_fungus_on_a_stick
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_wolf_armor:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:wolf_armor
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:wolf_armor
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_wooden_axe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:wooden_axe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:wooden_axe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_wooden_hoe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:wooden_hoe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:wooden_hoe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_wooden_pickaxe:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:wooden_pickaxe
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:wooden_pickaxe
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_wooden_shovel:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:wooden_shovel
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:wooden_shovel
+      count: 1
+      components:
+        unbreakable: {}
+  kubecraft:unbreak_wooden_sword:
+    type: smithing_transform
+    ui_only: true
+    template: kubecraft:unbreak_upgrade_template
+    base: minecraft:wooden_sword
+    addition: kubecraft:unsafe_compound_unbreak
+    result:
+      id: minecraft:wooden_sword
+      count: 1
+      components:
+        unbreakable: {}

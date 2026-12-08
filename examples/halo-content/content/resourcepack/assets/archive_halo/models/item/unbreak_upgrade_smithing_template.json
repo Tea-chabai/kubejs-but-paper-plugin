@@ -1,0 +1,16 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "archive_halo:item/unbreak_upgrade_smithing_template"
+	},
+	"display": {},
+	"loader": "avaritia:halo",
+	"halo": {
+		"texture": "#halo",
+		"color": -1711276033,
+		"size": 6,
+		"pulse": false
+	}
+}

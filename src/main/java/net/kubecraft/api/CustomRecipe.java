@@ -25,6 +25,8 @@ public final class CustomRecipe {
     private final String template;
     private final String resultId;
     private final int resultCount;
+    private final Map<String, Object> resultComponents;
+    private final boolean uiOnly;
     private final String category;
     private final String group;
     private final Double experience;
@@ -42,6 +44,8 @@ public final class CustomRecipe {
         this.template = builder.template;
         this.resultId = builder.resultId;
         this.resultCount = builder.resultCount;
+        this.resultComponents = Map.copyOf(builder.resultComponents);
+        this.uiOnly = builder.uiOnly;
         this.category = builder.category;
         this.group = builder.group;
         this.experience = builder.experience;
@@ -88,6 +92,15 @@ public final class CustomRecipe {
         return this.template;
     }
 
+    public Map<String, Object> resultComponents() {
+        return this.resultComponents;
+    }
+
+    /** Recipes flagged ui_only are handled by a custom station and skipped by CraftEngine. */
+    public boolean uiOnly() {
+        return this.uiOnly;
+    }
+
     public String resultId() {
         return this.resultId;
     }
@@ -124,6 +137,8 @@ public final class CustomRecipe {
         private String template;
         private String resultId;
         private int resultCount = 1;
+        private final Map<String, Object> resultComponents = new LinkedHashMap<>();
+        private boolean uiOnly;
         private String category;
         private String group;
         private Double experience;
@@ -184,6 +199,18 @@ public final class CustomRecipe {
         public Builder result(String resultId, int resultCount) {
             this.resultId = resultId;
             this.resultCount = resultCount;
+            return this;
+        }
+
+        public Builder resultComponents(Map<String, Object> components) {
+            if (components != null) {
+                this.resultComponents.putAll(components);
+            }
+            return this;
+        }
+
+        public Builder uiOnly(boolean uiOnly) {
+            this.uiOnly = uiOnly;
             return this;
         }
 

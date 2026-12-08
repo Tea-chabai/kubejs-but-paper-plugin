@@ -20,6 +20,7 @@ import net.kubecraft.script.ScriptListener;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -29,6 +30,7 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 
@@ -293,6 +295,23 @@ public final class KubeCraftPlugin extends JavaPlugin {
                 + (this.registry.itemCount() - missing) + "/" + this.registry.itemCount() + " KubeCraft items available");
     }
 
+    public ItemStack createItem(String id, int amount, Map<String, Object> components) throws ItemCreationException {
+        ItemStack stack = createItem(id, amount);
+        if (components == null || components.isEmpty()) {
+            return stack;
+        }
+        ItemMeta meta = stack.getItemMeta();
+        boolean changed = false;
+        if (components.containsKey("unbreakable")) {
+            meta.setUnbreakable(true);
+            changed = true;
+        }
+        if (changed) {
+            stack.setItemMeta(meta);
+        }
+        return stack;
+    }
+
     public ItemStack createItem(String id, int amount) throws ItemCreationException {
         CustomItem definition = this.registry.item(id)
                 .orElseThrow(() -> new ItemCreationException("未知物品: " + id));
@@ -390,8 +409,13 @@ public final class KubeCraftPlugin extends JavaPlugin {
             return;
         }
         File scripts = new File(getDataFolder(), "scripts");
-        File target = new File(scripts, "halo_lifesave.js");
+        // Halo behaviour lives in scripts/halos/, keep one canonical copy.
+        File target = new File(scripts, "halos/lifesave.js");
         if (target.isFile()) {
+            return;
+        }
+        File parent = target.getParentFile();
+        if (parent != null && !parent.isDirectory() && !parent.mkdirs()) {
             return;
         }
         copyResource("scripts/halo_lifesave.js", target);

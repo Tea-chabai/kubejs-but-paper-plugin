@@ -1,0 +1,21 @@
+# 光环主线掉落：叠加在原版掉落之上
+blocks:
+  minecraft:coal_ore:
+    - item: kubecraft:mystery_fragment
+      chance: 0.25
+      count: 1
+entities:
+  minecraft:skeleton:
+    - item: kubecraft:mystery_fragment
+      chance: 0.25
+      count: 1
+
+replace:
+  blocks:
+    minecraft:stone:
+      - item: kubecraft:mystery_fragment
+        count: 1
+  entities:
+    minecraft:zombie:
+      - item: kubecraft:mystery_fragment
+        count: 1

@@ -237,6 +237,7 @@ public final class ContentLoader {
             }
             default -> throw new IllegalArgumentException("unsupported recipe type: " + type);
         }
+        builder.uiOnly(section.getBoolean("ui_only", false));
         builder.category(section.getString("category"));
         builder.group(section.getString("group"));
         applyResult(builder, section, registry);
@@ -251,6 +252,10 @@ public final class ContentLoader {
         ConfigurationSection result = section.getConfigurationSection("result");
         if (result == null) {
             throw new IllegalArgumentException("recipe result is required");
+        }
+        ConfigurationSection resultComponents = result.getConfigurationSection("components");
+        if (resultComponents != null) {
+            builder.resultComponents(new java.util.LinkedHashMap<>(resultComponents.getValues(true)));
         }
         String resultId = result.getString("id", result.getString("item"));
         if (resultId == null) {
